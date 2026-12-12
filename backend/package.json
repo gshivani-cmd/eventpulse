@@ -4,6 +4,9 @@
   "private": true,
   "description": "Backend REST API for Event Ticket Booking System",
   "main": "dist/server.js",
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
@@ -16,7 +19,8 @@
     "test:coverage": "vitest run --coverage",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:seed": "tsx prisma/seed.ts"
+    "prisma:seed": "tsx prisma/seed.ts",
+    "create-admin": "tsx src/utils/createAdmin.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.4.1",
