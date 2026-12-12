@@ -9,8 +9,8 @@ export function ProfilePage() {
   if (!user) return null;
 
   const handleLogout = () => {
+    navigate('/login', { replace: true });
     logout();
-    navigate('/login');
   };
 
   return (

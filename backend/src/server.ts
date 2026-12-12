@@ -11,6 +11,7 @@ async function startServer(): Promise<void> {
   });
 
   const shutdown = async () => {
+    server.closeAllConnections();
     server.close(async () => {
       await prisma.$disconnect();
       process.exit(0);

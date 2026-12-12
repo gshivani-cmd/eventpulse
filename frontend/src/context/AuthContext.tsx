@@ -8,6 +8,7 @@ interface AuthContextValue {
   token: string | null;
   isAuthenticated: boolean;
   isAdmin: boolean;
+  justLoggedOut: boolean;
   login: (email: string, password: string) => Promise<User>;
   register: (name: string, email: string, password: string) => Promise<User>;
   logout: () => void;
@@ -27,12 +28,14 @@ function readStoredUser(): User | null {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem(AUTH_TOKEN_KEY));
   const [user, setUser] = useState<User | null>(() => readStoredUser());
+  const [justLoggedOut, setJustLoggedOut] = useState(false);
 
   const persistSession = useCallback((nextUser: User, nextToken: string) => {
     localStorage.setItem(AUTH_TOKEN_KEY, nextToken);
     localStorage.setItem(AUTH_USER_KEY, JSON.stringify(nextUser));
     setToken(nextToken);
     setUser(nextUser);
+    setJustLoggedOut(false);
   }, []);
 
   const login = useCallback(
@@ -56,6 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = useCallback(() => {
     localStorage.removeItem(AUTH_TOKEN_KEY);
     localStorage.removeItem(AUTH_USER_KEY);
+    setJustLoggedOut(true);
     setToken(null);
     setUser(null);
   }, []);
@@ -67,6 +71,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         token,
         isAuthenticated: Boolean(token && user),
         isAdmin: user?.role === 'ADMIN',
+        justLoggedOut,
         login,
         register,
         logout,
