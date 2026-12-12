@@ -6,6 +6,7 @@ import { validate } from '../middleware/validate.middleware';
 import { PrismaEventRepository } from '../repositories/event.repository';
 import { EventService } from '../services/event.service';
 import { asyncHandler } from '../utils/asyncHandler';
+import { addSeatsSchema, bookTicketsSchema } from '../validators/booking.validator';
 import {
   createEventSchema,
   eventIdParamSchema,
@@ -13,6 +14,7 @@ import {
   searchEventsQuerySchema,
   updateEventSchema,
 } from '../validators/event.validator';
+import { bookingController } from './booking.routes';
 
 const router = Router();
 
@@ -44,6 +46,20 @@ router.delete(
   authorize('ADMIN'),
   validate(eventIdParamSchema, 'params'),
   asyncHandler(eventController.remove),
+);
+
+router.post(
+  '/:id/book',
+  validate(eventIdParamSchema, 'params'),
+  validate(bookTicketsSchema),
+  asyncHandler(bookingController.book),
+);
+router.post(
+  '/:id/add-seats',
+  authorize('ADMIN'),
+  validate(eventIdParamSchema, 'params'),
+  validate(addSeatsSchema),
+  asyncHandler(bookingController.addSeats),
 );
 
 export { router as eventRouter };
