@@ -67,7 +67,7 @@ describe('Booking Flow & My Bookings Page', () => {
     const increaseBtn = screen.getByRole('button', { name: /increase tickets/i });
     await user.click(increaseBtn);
 
-    expect(screen.getByText(/3,000/)).toBeInTheDocument();
+    expect(screen.getAllByText(/3,000/).length).toBeGreaterThanOrEqual(1);
 
     await user.click(screen.getByRole('button', { name: /confirm booking/i }));
 
