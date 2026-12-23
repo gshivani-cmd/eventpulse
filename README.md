@@ -60,8 +60,8 @@ A full-stack event ticket booking platform that allows users to discover events,
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/gshivani-cmd/incubyte-event-ticket-booking.git
-cd incubyte-event-ticket-booking
+git clone https://github.com/gshivani-cmd/eventpulse.git
+cd eventpulse
 ```
 
 ### 2. Install dependencies
