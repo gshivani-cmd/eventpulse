@@ -1,8 +1,8 @@
 {
-  "name": "incubyte-event-ticket-booking",
+  "name": "eventpulse",
   "version": "1.0.0",
   "private": true,
-  "description": "Incubyte Software Craftsperson Apprenticeship Assessment - Event Ticket Booking System",
+  "description": "Full-stack Event Ticket Booking System",
   "scripts": {
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",

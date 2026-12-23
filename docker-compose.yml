@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: incubyte_event_postgres
+    container_name: eventpulse_postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
@@ -21,7 +21,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: incubyte_event_backend
+    container_name: eventpulse_backend
     restart: unless-stopped
     environment:
       PORT: 4000
@@ -40,7 +40,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: incubyte_event_frontend
+    container_name: eventpulse_frontend
     restart: unless-stopped
     environment:
       VITE_API_URL: http://localhost:4000/api
